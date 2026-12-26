@@ -7,13 +7,7 @@ const nav=$(".nav"),bg=$(".nav__burger"),abre=v=>{nav.classList.toggle("open",v)
 bg.onclick=()=>abre(!nav.classList.contains("open"));$$(".nav__mobile a").forEach(a=>a.onclick=()=>abre(false));
 // tocar na pedra faz a areia ondular de novo
 const lg=$(".topo__l"),t0=performance.now(),onda=()=>{if(performance.now()-t0<3300||lg.classList.contains("de-novo"))return;lg.classList.add("de-novo");setTimeout(()=>lg.classList.remove("de-novo"),1700)};lg.onpointerenter=onda;lg.onclick=onda;
-// pilha de pedras: a primeira escolha fica embaixo, a última em cima
-const calmo=matchMedia("(prefers-reduced-motion:reduce)").matches,mt=$(".monte__p"),bs=$$(".esc button"),pilha=[],W=[96,86,77,68,60,52],X=[0,-10,9,-7,8,-3],G=[0,-1.2,1.4,-1,1.6,-1.4],junta=l=>l.length<2?l.join(""):l.slice(0,-1).join(", ")+" e "+l.at(-1);
-const arruma=()=>{pilha.forEach((p,i)=>{p.el.style.cssText=`--n:${i};--w:${W[i]}%;--x:${X[i]}px;--g:${G[i]}deg`;p.el.classList.toggle("topo-p",i==pilha.length-1&&i>0)});
-const t=junta(pilha.map(p=>p.b.dataset.m));$("[data-sua]").textContent=pilha.length==6?"Pilha completa: as seis pedras no lugar.":pilha.length?"Na sua pilha: "+t+".":"Sua pilha está vazia. Escolha a primeira pedra.";
-liga($("[data-envia]"),pilha.length?`Olá! Vi o site da ITA Gym e quero saber sobre ${t}. Como funciona?`:oi)};
-const muda=b=>{const i=pilha.findIndex(p=>p.b==b);b.setAttribute("aria-pressed",i<0);if(i<0){const el=document.createElement("span");el.className="pd nova";el.textContent=b.dataset.t;el.onclick=()=>muda(b);el.onanimationend=()=>el.classList.remove("nova");mt.append(el);pilha.push({b,el})}else{const[{el}]=pilha.splice(i,1);el.onclick=null;el.classList.remove("nova","topo-p");el.classList.add("sai");setTimeout(()=>el.remove(),calmo?0:260)}arruma()};
-bs.forEach(b=>b.onclick=()=>muda(b));bs.slice(0,2).forEach(muda);
+const calmo=matchMedia("(prefers-reduced-motion:reduce)").matches;
 // horário de Itajubá
 const S=[6,22],H={0:[8,12],1:S,2:S,3:S,4:S,5:S,6:[8,15]};
 const hora=()=>{const p=Object.fromEntries(new Intl.DateTimeFormat("en-US",{timeZone:"America/Sao_Paulo",weekday:"short",hour:"numeric",minute:"numeric",hourCycle:"h23"}).formatToParts(new Date()).map(x=>[x.type,x.value]));
@@ -26,3 +20,5 @@ const conta=b=>{const n=+b.dataset.n,t0=performance.now(),q=t=>{const k=Math.min
 const olho=new IntersectionObserver(es=>es.forEach(({isIntersecting:v,target:e})=>{if(!v)return;olho.unobserve(e);e.classList.add("v");if(!calmo)e.querySelectorAll("[data-n]").forEach(conta)}),{threshold:.12,rootMargin:"0px 0px -5% 0px"});
 $$("[data-v],[data-w]").forEach(e=>olho.observe(e));
 new IntersectionObserver(([e])=>{nav.classList.toggle("s",!e.isIntersecting);$(".wa").classList.toggle("off",e.isIntersecting)},{rootMargin:"-68px 0px 0px"}).observe(lg)}
+/* o que tem: os itens entram uma vez */
+;(()=>{const s=document.querySelector(".oq"),g=s&&s.querySelector(".oq__g");if(!g||!("IntersectionObserver" in window))return;s.classList.add("esp");const o=new IntersectionObserver(([e])=>{if(e.isIntersecting){o.disconnect();s.classList.remove("esp")}},{threshold:.12});o.observe(g)})();
